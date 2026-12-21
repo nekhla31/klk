@@ -4,7 +4,7 @@
    y la envía por WhatsApp. Todo ocurre en el navegador (sin servidor):
    compatible con GitHub Pages.
    Uso en una página:  <div data-customizer data-types="tshirt,hoodie"></div>
-   Tipos: tshirt, hoodie, mug, card, tote, cushion
+   Tipos: tshirt, hoodie, mug, card, tote, cushion, frame (cuadro vertical), frameh (horizontal)
    ========================================================= */
 (function () {
   'use strict';
@@ -14,7 +14,7 @@
   var LANG = (document.documentElement.lang || 'es').slice(0, 2) === 'fr' ? 'fr' : 'es';
   var TXT = {
     es: {
-      types: { tshirt: 'Camiseta', hoodie: 'Sudadera', mug: 'Taza', card: 'Tarjeta de visita', tote: 'Bolsa tote', cushion: 'Cojín' },
+      types: { tshirt: 'Camiseta', hoodie: 'Sudadera', mug: 'Taza', card: 'Tarjeta de visita', tote: 'Bolsa tote', cushion: 'Cojín', frame: 'Cuadro vertical', frameh: 'Cuadro horizontal' },
       colors: { white: 'Blanco', black: 'Negro', grey: 'Gris', navy: 'Azul marino', red: 'Rojo', natural: 'Natural' },
       product: 'Producto', color: 'Color', fit: 'Talla', fitNone: 'por confirmar', size: 'Tamaño del diseño',
       upload: 'Subir mi diseño', change: 'Cambiar imagen',
@@ -53,7 +53,7 @@
       fileName: 'vanprint-mi-diseno', aria: 'Vista previa del producto con tu diseño'
     },
     fr: {
-      types: { tshirt: 'T-shirt', hoodie: 'Sweat', mug: 'Mug', card: 'Carte de visite', tote: 'Tote bag', cushion: 'Coussin' },
+      types: { tshirt: 'T-shirt', hoodie: 'Sweat', mug: 'Mug', card: 'Carte de visite', tote: 'Tote bag', cushion: 'Coussin', frame: 'Tableau vertical', frameh: 'Tableau horizontal' },
       colors: { white: 'Blanc', black: 'Noir', grey: 'Gris', navy: 'Bleu marine', red: 'Rouge', natural: 'Naturel' },
       product: 'Produit', color: 'Couleur', fit: 'Taille', fitNone: 'à préciser', size: 'Taille du design',
       upload: 'Importer mon design', change: 'Changer d’image',
@@ -182,6 +182,15 @@
       colors: ['natural', 'black', 'white'], bx: [44, 196], shade: 'cloth',
       back: [{ d: 'M86 96c0-50 30-50 30 0', w: 6 }, { d: 'M124 96c0-50 30-50 30 0', w: 6 }],
       body: 'M50 94h140l6 132H44Z', area: [72, 116, 96, 92]
+    },
+    // inner = hueco del marco donde va la imagen (la imagen lo llena entero)
+    frame: {
+      colors: ['black', 'white', 'natural'], bx: [48, 192], shade: 'cloth',
+      body: 'M48 20H192V210H48Z', inner: 'M57 29H183V201H57Z', area: [57, 29, 126, 172]
+    },
+    frameh: {
+      colors: ['black', 'white', 'natural'], bx: [16, 224], shade: 'cloth',
+      body: 'M16 44H224V196H16Z', inner: 'M25 53H215V187H25Z', area: [25, 53, 190, 134]
     },
     cushion: {
       colors: ['white', 'grey', 'natural', 'black'], bx: [28, 212], shade: 'pillow',
@@ -358,6 +367,7 @@
       var iw = st.img.naturalWidth || st.img.width || 300, ih = st.img.naturalHeight || st.img.height || 300;
       var s = Math.min(a[2] / iw, a[3] / ih) * (SHAPES[st.type].full ? 0.7 : 0.9);
       // Diseño con las proporciones de una tarjeta: ocupa toda la tarjeta
+      if (SHAPES[st.type].inner) s = Math.max(a[2] / iw, a[3] / ih);
       if (SHAPES[st.type].full && Math.abs((ih / iw) / (a[3] / a[2]) - 1) < 0.08) s = Math.max(a[2] / iw, a[3] / ih);
       st.baseW = iw * s; st.ratio = ih / iw;
       if (!keepPct) { st.pct = 100; st.range.value = 100; }
@@ -590,8 +600,10 @@
       ctx.fillStyle = col; ctx.fill(body);
       ctx.restore();
 
+      var inner = sh.inner ? new Path2D(sh.inner) : null;
+      if (inner) { ctx.fillStyle = '#fff'; ctx.fill(inner); }
       if (st.img) {
-        ctx.save(); ctx.clip(body);
+        ctx.save(); ctx.clip(inner || body);
         ctx.translate(st.x, st.y);
         ctx.rotate(st.rot * Math.PI / 180);
         ctx.drawImage(st.img, -st.w / 2, -st.h / 2, st.w, st.h);
@@ -629,6 +641,7 @@
       ctx.restore();
 
       ctx.lineWidth = 1; ctx.strokeStyle = line; ctx.stroke(body);
+      if (inner) { ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.stroke(inner); }
       ctx.lineWidth = 1.1;
       (sh.lines || []).forEach(function (d) { ctx.stroke(new Path2D(d)); });
       if (sh.rim) {

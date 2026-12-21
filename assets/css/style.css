@@ -123,6 +123,7 @@ p{margin:0 0 1em}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media(min-width:1040px){.g3>.card:last-child:nth-child(3n+1):not(:first-child){grid-column:2}}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .card .thumb{aspect-ratio:1/1;display:block;overflow:hidden;background:#0E0E12}
