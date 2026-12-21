@@ -20,17 +20,27 @@
       upload: 'Subir mi diseño', change: 'Cambiar imagen',
       drop: 'Pulsa aquí o arrastra tu imagen', formats: 'PNG, JPG o WEBP · Ideal: PNG con fondo transparente',
       center: '⟲ Centrar', remove: '✕ Quitar', hint: 'Arrastra el diseño para moverlo',
-      step1: 'Guardar mi vista previa', step2: 'Enviar mi diseño por WhatsApp',
-      stepsTitle: 'Envíanos tu diseño en 2 pasos',
+      stepsTitle: 'Envíanos tu diseño en 2 pasos', sendTitle: 'Envíanos tu diseño',
+      stepMsg: 'Enviar el mensaje a VAN PRINT', stepImg: 'Enviar mis imágenes',
+      sendAll: 'Enviar mi diseño por WhatsApp', save: 'Guardar mi vista previa',
       privacy: '🔒 Tu imagen no se sube a ningún servidor: solo se usa en tu navegador.',
+      privacyCloud: '🔒 Tu imagen solo se sube cuando pulsas enviar. Se guarda en Cloudinary y quien tenga el enlace del mensaje puede verla.',
+      sent: '💬 Envía el mensaje, vuelve a esta página y pulsa el paso 2: elige WhatsApp y el chat de VAN PRINT.',
+      shared: '✅ Si has elegido el chat de VAN PRINT, tus imágenes ya están en camino. ¡Gracias!',
+      saved: '✅ Vista previa guardada. En el chat de WhatsApp, pulsa 📎 y adjúntala con tu archivo original.',
+      paste: '📋 Vista previa copiada. En el chat de WhatsApp pulsa Ctrl+V (Cmd+V en Mac) y envía. Adjunta también tu archivo original con 📎.',
+      attach: '✅ Vista previa descargada. En el chat de WhatsApp, pulsa 📎 y adjúntala con tu archivo original.',
+      uploading: '⏳ Subiendo tus imágenes…', ready: '✅ Imágenes incluidas en el mensaje. Si WhatsApp no se ha abierto, pulsa otra vez el botón.',
+      changed: 'Has cambiado el diseño durante la subida. Pulsa enviar otra vez.',
+      upFail: '⚠️ No se han podido subir las imágenes. Pulsa enviar otra vez y adjúntalas en el chat.',
+      msgAttach: 'Ahora os envío la vista previa y mi diseño original. ¿Me pasáis presupuesto?',
+      msgLinks: '• Vista previa: {mock}\n• Diseño original: {orig}\n¿Me pasáis presupuesto?',
       disclaimer: 'Vista previa orientativa. Antes de imprimir te enviamos la prueba definitiva.',
       noImage: 'Primero sube tu diseño 🙂',
       lowRes: '⚠️ Tu imagen es pequeña ({w}×{h} px). Para una impresión nítida, envíanos el archivo en mayor calidad.',
       badFile: 'No hemos podido abrir este archivo. Prueba con una imagen PNG o JPG.',
-      saved: '✅ Vista previa guardada. Ahora pulsa el paso 2 y, en el chat, adjunta 📎 la vista previa y tu archivo original.',
-      sent: '💬 En el chat de WhatsApp, pulsa 📎 y adjunta la vista previa guardada y tu archivo original.',
       saveFail: 'Tu navegador no permite guardar la vista previa. Haz una captura de pantalla y envíanosla.',
-      msg: 'Hola VAN PRINT 👋 He diseñado mi producto en vuestra web:\n• Producto: {p}\n• Color: {c}\n• Mi archivo: {f}{bg}\nAhora os adjunto la vista previa y mi diseño original. ¿Me pasáis presupuesto?',
+      msg: 'Hola VAN PRINT 👋 He diseñado mi producto en vuestra web:\n• Producto: {p}\n• Color: {c}\n• Mi archivo: {f}{bg}\n{end}',
       msgBg: '\n• Fondo: quitar el fondo (sin fondo)',
       rotation: 'Rotación', rotate90: '↻ 90°',
       bg: 'Fondo de la imagen', bgOn: '✨ Quitar el fondo', bgTol: 'Intensidad',
@@ -48,17 +58,27 @@
       upload: 'Importer mon design', change: 'Changer d’image',
       drop: 'Cliquez ici ou glissez votre image', formats: 'PNG, JPG ou WEBP · Idéal : PNG à fond transparent',
       center: '⟲ Centrer', remove: '✕ Retirer', hint: 'Faites glisser le design pour le déplacer',
-      step1: 'Enregistrer mon aperçu', step2: 'Envoyer mon design sur WhatsApp',
-      stepsTitle: 'Envoyez-nous votre design en 2 étapes',
+      stepsTitle: 'Envoyez-nous votre design en 2 étapes', sendTitle: 'Envoyez-nous votre design',
+      stepMsg: 'Envoyer le message à VAN PRINT', stepImg: 'Envoyer mes images',
+      sendAll: 'Envoyer mon design sur WhatsApp', save: 'Enregistrer mon aperçu',
       privacy: '🔒 Votre image n’est envoyée sur aucun serveur : elle reste dans votre navigateur.',
+      privacyCloud: '🔒 Votre image n’est mise en ligne que lorsque vous cliquez sur envoyer. Elle est stockée chez Cloudinary et visible par toute personne ayant le lien du message.',
+      sent: '💬 Envoyez le message, revenez sur cette page et appuyez sur l’étape 2 : choisissez WhatsApp puis la discussion VAN PRINT.',
+      shared: '✅ Si vous avez choisi la discussion VAN PRINT, vos images sont en route. Merci !',
+      saved: '✅ Aperçu enregistré. Dans WhatsApp, appuyez sur 📎 et joignez-le avec votre fichier original.',
+      paste: '📋 Aperçu copié. Dans la discussion WhatsApp, faites Ctrl+V (Cmd+V sur Mac) et envoyez. Joignez aussi votre fichier original avec 📎.',
+      attach: '✅ Aperçu téléchargé. Dans la discussion WhatsApp, cliquez sur 📎 et joignez-le avec votre fichier original.',
+      uploading: '⏳ Envoi de vos images…', ready: '✅ Images ajoutées au message. Si WhatsApp ne s’est pas ouvert, cliquez à nouveau sur le bouton.',
+      changed: 'Vous avez modifié le design pendant l’envoi. Cliquez à nouveau sur envoyer.',
+      upFail: '⚠️ Les images n’ont pas pu être mises en ligne. Cliquez à nouveau sur envoyer et joignez-les dans la discussion.',
+      msgAttach: 'Je vous envoie l’aperçu et mon design original. Pouvez-vous m’envoyer un devis ?',
+      msgLinks: '• Aperçu : {mock}\n• Design original : {orig}\nPouvez-vous m’envoyer un devis ?',
       disclaimer: 'Aperçu indicatif. Nous vous envoyons le BAT définitif avant impression.',
       noImage: 'Importez d’abord votre design 🙂',
       lowRes: '⚠️ Votre image est petite ({w}×{h} px). Pour une impression nette, envoyez-nous le fichier en meilleure qualité.',
       badFile: 'Impossible d’ouvrir ce fichier. Essayez avec une image PNG ou JPG.',
-      saved: '✅ Aperçu enregistré. Cliquez maintenant sur l’étape 2 et, dans la discussion, joignez 📎 l’aperçu et votre fichier original.',
-      sent: '💬 Dans WhatsApp, appuyez sur 📎 et joignez l’aperçu enregistré et votre fichier original.',
       saveFail: 'Votre navigateur ne permet pas d’enregistrer l’aperçu. Faites une capture d’écran et envoyez-la-nous.',
-      msg: 'Bonjour VAN PRINT 👋 J’ai créé mon produit sur votre site :\n• Produit : {p}\n• Couleur : {c}\n• Mon fichier : {f}{bg}\nJe vous joins l’aperçu et mon design original. Pouvez-vous m’envoyer un devis ?',
+      msg: 'Bonjour VAN PRINT 👋 J’ai créé mon produit sur votre site :\n• Produit : {p}\n• Couleur : {c}\n• Mon fichier : {f}{bg}\n{end}',
       msgBg: '\n• Fond : à supprimer (sans fond)',
       rotation: 'Rotation', rotate90: '↻ 90°',
       bg: 'Fond de l’image', bgOn: '✨ Supprimer le fond', bgTol: 'Intensité',
@@ -74,8 +94,13 @@
 
   var VP = window.VANPRINT || {
     isMobile: /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),
-    waUrl: function (m) { return 'https://wa.me/212656905906?text=' + encodeURIComponent(m); }
+    waUrl: function (m) { return 'https://wa.me/212656905906?text=' + encodeURIComponent(m); },
+    openWa: function (u) { window.open(u, '_blank'); }
   };
+
+  // Cuenta de Cloudinary (se configura en main.js). Vacía = las imágenes se envían a mano.
+  var CLOUD = VP.cloud || {};
+  var USE_CLOUD = !!(CLOUD.name && CLOUD.preset && window.fetch && window.Promise);
 
   var ICON_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></svg>';
 
@@ -153,12 +178,12 @@
             '</div>' +
           '</div>' +
           '<p class="cz-warn" hidden></p>' +
-          '<div class="cz-steps"><span class="cz-label">' + t.stepsTitle + '</span>' +
-            '<button type="button" class="btn btn-outline cz-save"><span class="cz-n">1</span> ' + t.step1 + '</button>' +
-            '<a class="btn btn-wa cz-send" href="#" rel="noopener noreferrer">' + ICON_WA + '<span class="cz-n cz-n-wa">2</span> ' + t.step2 + '</a>' +
+          '<div class="cz-steps"><span class="cz-label cz-steps-title"></span>' +
+            '<a class="btn btn-wa cz-send" href="#" rel="noopener noreferrer"></a>' +
+            '<button type="button" class="btn btn-outline cz-save"></button>' +
             '<p class="cz-note" hidden></p>' +
           '</div>' +
-          '<p class="cz-small">' + t.privacy + '<br>' + t.disclaimer + '</p>' +
+          '<p class="cz-small"><span class="cz-privacy"></span><br>' + t.disclaimer + '</p>' +
         '</div>' +
       '</div>';
     root.innerHTML = html;
@@ -445,63 +470,123 @@
     }
 
     // ---------- Envío ----------
+    // cloud: las imágenes se suben a Cloudinary y el mensaje lleva los enlaces (llegan solas)
+    // share (móvil): 1) mensaje al chat  2) menú compartir con las imágenes
+    // paste (ordenador): la vista previa se copia y se pega en el chat con Ctrl+V
+    function mode() {
+      if (USE_CLOUD && !st.cloudFail) return 'cloud';
+      return VP.isMobile ? 'share' : 'paste';
+    }
     function message() {
       var a = SHAPES[st.type];
       return fmt(t.msg, {
         p: t.types[st.type], c: a.colors.length > 1 ? t.colors[st.color] : '-', f: st.file ? st.file.name : '-',
-        bg: st.bgOn ? t.msgBg : ''
+        bg: st.bgOn ? t.msgBg : '',
+        end: st.links ? fmt(t.msgLinks, st.links) : t.msgAttach
       }) + '\n' + location.href.split('#')[0];
     }
     function updateLink() {
       st.send.href = VP.waUrl(message());
       if (VP.isMobile) st.send.removeAttribute('target'); else st.send.target = '_blank';
     }
+    function labels() {
+      var m = mode(), n = function (i, c) { return m === 'share' ? '<span class="cz-n' + c + '">' + i + '</span> ' : ''; };
+      q('.cz-steps-title').textContent = m === 'share' ? t.stepsTitle : t.sendTitle;
+      st.send.innerHTML = ICON_WA + n(1, ' cz-n-wa') + '<span>' + (m === 'share' ? t.stepMsg : t.sendAll) + '</span>';
+      q('.cz-save').innerHTML = n(2, '') + '<span>' + (m === 'share' ? t.stepImg : t.save) + '</span>';
+      q('.cz-privacy').textContent = USE_CLOUD ? t.privacyCloud : t.privacy;
+    }
+    function ensureMock() {
+      if (st.mock) return Promise.resolve(st.mock);
+      return new Promise(function (ok, ko) {
+        draw();
+        st.canvas.toBlob(function (b) {
+          if (!b) { ko(new Error('toBlob')); return; }
+          ok(new File([b], t.fileName + '-' + st.type + '.png', { type: 'image/png' }));
+        }, 'image/png');
+      });
+    }
     function exportSoon() {
       clearTimeout(st.tm); st.mock = null;
       if (!st.img) return;
       st.tm = setTimeout(function () {
         if (st.dragging) { exportSoon(); return; }
-        draw();
-        try {
-          st.canvas.toBlob(function (b) {
-            if (b) st.mock = new File([b], t.fileName + '-' + st.type + '.png', { type: 'image/png' });
-          }, 'image/png');
-        } catch (err) { st.mock = null; }
+        var v = st.ver;
+        ensureMock().then(function (f) { if (v === st.ver) st.mock = f; }).catch(function () { st.mock = null; });
       }, 250);
     }
-    function update() { draw(); updateLink(); exportSoon(); }
+    function update() { st.ver = (st.ver || 0) + 1; st.links = null; draw(); updateLink(); exportSoon(); }
 
-    function download(blob) {
+    function download(blob, note) {
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = t.fileName + '-' + st.type + '.png';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      showNote(t.saved);
+      showNote(note || t.saved);
     }
     q('.cz-save').addEventListener('click', function () {
       if (!st.img) { showWarn(t.noImage); st.input.click(); return; }
-      if (!st.mock) {
-        try { st.canvas.toBlob(function (b) { if (b) download(b); else showWarn(t.saveFail); }, 'image/png'); }
-        catch (err) { showWarn(t.saveFail); }
-        return;
+      if (mode() === 'share' && st.mock && navigator.canShare) {
+        var both = [st.mock, st.file], files = navigator.canShare({ files: both }) ? both : [st.mock];
+        if (navigator.canShare({ files: files })) {
+          navigator.share({ files: files })
+            .then(function () { showNote(t.shared); })
+            .catch(function (err) { if (!err || err.name !== 'AbortError') download(st.mock); });
+          return;
+        }
       }
-      if (VP.isMobile && navigator.canShare && navigator.canShare({ files: [st.mock] })) {
-        navigator.share({ files: [st.mock], title: 'VAN PRINT' })
-          .then(function () { showNote(t.saved); })
-          .catch(function (err) { if (!err || err.name !== 'AbortError') download(st.mock); });
-      } else {
-        download(st.mock);
-      }
+      ensureMock().then(function (f) { download(f); }).catch(function () { showWarn(t.saveFail); });
     });
+
+    function upload(file) {
+      var fd = new FormData();
+      fd.append('file', file); fd.append('upload_preset', CLOUD.preset);
+      var ctl = window.AbortController ? new AbortController() : null;
+      var tm = setTimeout(function () { if (ctl) ctl.abort(); }, 60000);
+      return fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(CLOUD.name) + '/image/upload',
+        { method: 'POST', body: fd, signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { if (!r.ok) throw new Error('upload ' + r.status); return r.json(); })
+        .then(function (j) { clearTimeout(tm); if (!j.secure_url) throw new Error('no url'); return j.secure_url; },
+          function (err) { clearTimeout(tm); throw err; });
+    }
+    function sendCloud() {
+      if (st.busy) return;
+      st.busy = true; showWarn(''); showNote(t.uploading); st.send.setAttribute('aria-busy', 'true');
+      // La pestaña se abre ya (dentro del clic) para que el navegador no la bloquee
+      var win = VP.isMobile ? null : window.open('', '_blank'), v = st.ver, file = st.file;
+      ensureMock().then(function (f) {
+        return Promise.all([upload(f), st.origFor === file ? st.origUrl : upload(file)]);
+      }).then(function (u) {
+        st.origFor = file; st.origUrl = u[1];
+        if (v !== st.ver) { if (win) win.close(); showNote(t.changed); return; } // cambió el diseño durante la subida
+        st.links = { mock: u[0], orig: u[1] }; updateLink(); showNote(t.ready);
+        if (win) { win.opener = null; win.location.href = st.send.href; }
+        else if (VP.isMobile) location.href = st.send.href;
+      }).catch(function () {
+        if (win) win.close();
+        st.cloudFail = true; labels(); showNote(''); showWarn(t.upFail);
+      }).then(function () { st.busy = false; st.send.removeAttribute('aria-busy'); });
+    }
+    function sendPaste() {
+      var url = st.send.href;
+      ensureMock().then(function (f) {
+        if (!navigator.clipboard || !navigator.clipboard.write || !window.ClipboardItem) { download(f, t.attach); return; }
+        return navigator.clipboard.write([new ClipboardItem({ 'image/png': f })])
+          .then(function () { showNote(t.paste); }, function () { download(f, t.attach); });
+      }).catch(function () { showWarn(t.saveFail); }).then(function () { VP.openWa(url); });
+    }
     st.send.addEventListener('click', function (e) {
       if (!st.img) { e.preventDefault(); showWarn(t.noImage); st.input.click(); return; }
       updateLink();
       if (window.gtag) window.gtag('event', 'whatsapp_customizer', { label: st.type });
-      showNote(t.sent);
+      var m = mode();
+      if (m === 'share' || st.links) { if (m === 'share') showNote(t.sent); return; } // enlace normal
+      e.preventDefault();
+      if (m === 'cloud') sendCloud(); else sendPaste();
     });
 
     // Inicio
-    markTabs(); drawSwatches(); update();
+    labels(); markTabs(); drawSwatches(); update();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
   }
 
