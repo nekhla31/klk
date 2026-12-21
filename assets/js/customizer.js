@@ -546,7 +546,9 @@
       return fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(CLOUD.name) + '/image/upload',
         { method: 'POST', body: fd, signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error('upload ' + r.status); return r.json(); })
-        .then(function (j) { clearTimeout(tm); if (!j.secure_url) throw new Error('no url'); return j.secure_url; },
+        .then(function (j) { clearTimeout(tm); if (!j.secure_url) throw new Error('no url');
+            // f_<formato>: sin esto Cloudinary recomprime la imagen; asi se recibe el archivo original intacto
+            return j.format ? j.secure_url.replace('/upload/', '/upload/f_' + j.format + '/') : j.secure_url; },
           function (err) { clearTimeout(tm); throw err; });
     }
     function sendCloud() {

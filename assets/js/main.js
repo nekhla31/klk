@@ -24,7 +24,7 @@
   // Compartido con el personalizador de productos (customizer.js)
   // Cloudinary (opcional): con estos 2 datos, las imágenes del cliente llegan solas como enlaces en el mensaje.
   // Los dos son públicos. NUNCA pongas aquí el "API Secret".
-  var CLOUDINARY = { name: '', preset: '' };
+  var CLOUDINARY = { name: 'nidffcsb', preset: 'VAN PRINT' };
   window.VANPRINT = { waUrl: waUrl, openWa: openWa, isMobile: IS_MOBILE, cloud: CLOUDINARY };
 
   // 1) Todos los enlaces con data-wa abren WhatsApp con un mensaje ya escrito
