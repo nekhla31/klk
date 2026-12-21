@@ -9,7 +9,8 @@ $ErrorActionPreference = 'Stop'
 $Root = $PSScriptRoot
 
 # ------------------------- CONFIG ------------------------------------
-$SiteUrl   = 'https://www.vanprint.es'   # <-- your real domain (no trailing slash)
+$SiteUrl   = 'https://nekhla31.github.io/klk'   # <-- site address (no trailing slash). Change it if you buy a domain
+$BasePath  = '/klk/'                            # <-- path of the site on the server ('/' if you use your own domain)
 $WaNumber  = '212656905906'               # WhatsApp number, digits only
 $Instagram = 'https://www.instagram.com/van.print1/'
 # ---------------------------------------------------------------------
@@ -56,8 +57,8 @@ foreach ($lang in @('es', 'fr')) {
 
     # relative prefix to /assets and to the other language
     if ($isAbs) {
-      $prefix = '/'
-      if ($lang -eq 'es') { $otherRel = '/fr/' } else { $otherRel = '/' }
+      $prefix = $BasePath
+      if ($lang -eq 'es') { $otherRel = $BasePath + 'fr/' } else { $otherRel = $BasePath }
     } elseif ($lang -eq 'es') { $prefix = ''; $otherRel = 'fr/' }
     else { $prefix = '../'; $otherRel = '../' }
 
@@ -110,6 +111,7 @@ foreach ($lang in @('es', 'fr')) {
       '{{SITE}}'       = $SiteUrl
       '{{YEAR}}'       = (Get-Date).Year.ToString()
       '{{P}}'          = $prefix
+      '{{BASE}}'       = $BasePath
     }
     foreach ($k in $map.Keys) { $html = $html.Replace($k, [string]$map[$k]) }
 
