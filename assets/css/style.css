@@ -332,3 +332,40 @@ section[id]{scroll-margin-top:96px}
 .cz-bg-opts .cz-range{margin:0}
 .cz-check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer;line-height:1.4}
 .cz-check input{margin-top:3px;accent-color:var(--m);width:16px;height:16px;flex:none}
+/* Pedido de tarjetas de visita */
+.cz-form{display:grid;gap:12px}
+.cz-frow{display:grid;grid-template-columns:minmax(96px,34%) 1fr;align-items:center;gap:12px;font-weight:600;font-size:.95rem}
+.cz-frow select{width:100%;padding:11px 12px;border:1px solid #cfd0da;border-radius:10px;background:#fff;color:var(--ink);font:500 .95rem 'Inter',sans-serif;cursor:pointer}
+.cz-frow select:focus-visible{outline:2px solid var(--m);outline-offset:1px}
+.cz-design{border:0;padding:0;margin:6px 0 0;display:grid;gap:8px}
+.cz-design legend{padding:0;font-weight:600;font-size:.95rem}
+.cz-design label{display:flex;align-items:center;gap:10px;font-size:.95rem;cursor:pointer}
+.cz-design input{accent-color:var(--m);width:17px;height:17px;flex:none}
+.cz-total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;border-top:1px solid var(--line);padding-top:14px;font-family:'Montserrat',sans-serif}
+.cz-total b{font-size:1.15rem}
+.cz-total span{font-weight:700;color:var(--m)}
+.cz-zones{display:grid;gap:14px}
+.cz-zone{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px;justify-items:start}
+.cz-zone>b{font-family:'Montserrat',sans-serif}
+.cz-zone small{color:var(--muted);font-size:.82rem}
+.cz-zbox{position:relative;width:100%;margin-top:8px;border:2px dashed #c3c5d1;border-radius:12px;padding:16px;display:grid;justify-items:center;gap:4px;text-align:center;cursor:pointer;transition:.2s}
+.cz-zbox:hover,.cz-zbox.over,.cz-zbox:focus-within{border-color:var(--m);background:var(--soft)}
+.cz-zbox input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.cz-zico{font-size:1.3rem;line-height:1.2}
+.cz-zname{font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
+.cz-zone.ok .cz-zbox{border-style:solid;border-color:#7fd3a0;background:#f1fbf5}
+.cz-zdel{margin-top:8px}
+.cz-faces{position:absolute;left:14px;bottom:14px;display:flex;gap:8px}
+@media(min-width:861px){.cz-stage{position:sticky;top:96px}}
+@media(max-width:520px){.cz-faces{bottom:24px}}
+/* Pestañas Descripción / Información */
+.tabs{margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,30px);display:flex;flex-wrap:wrap;gap:0 28px}
+.tabs>input{position:absolute;opacity:0;width:1px;height:1px}
+.tabs>label{font:700 1.05rem 'Montserrat',sans-serif;padding:0 0 12px;border-bottom:3px solid transparent;cursor:pointer;color:var(--muted)}
+.tabs>input:checked+label{color:var(--ink);border-color:var(--m)}
+.tabs>input:focus-visible+label{outline:2px solid var(--c);outline-offset:3px}
+.tabs>.tab{display:none;order:9;width:100%;border-top:1px solid var(--line);padding-top:20px}
+.tabs>input:nth-of-type(1):checked~.tab:nth-of-type(1),.tabs>input:nth-of-type(2):checked~.tab:nth-of-type(2){display:block}
+.tab table{width:100%;border-collapse:collapse}
+.tab th,.tab td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:.95rem}
+.tab th{width:34%}
