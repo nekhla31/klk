@@ -296,6 +296,14 @@ section[id]{scroll-margin-top:96px}
 .cz-swatches{display:flex;gap:10px;flex-wrap:wrap}
 .cz-sw{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cfd0da;cursor:pointer;transition:.2s}
 .cz-sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--m)}
+.cz-opts{display:flex;gap:20px 24px}
+.cz-opts .cz-colors-wrap{flex:1 1 0;min-width:0}
+.cz-opts .cz-sizes-wrap{flex:none;width:154px}
+.cz-opts[hidden]{display:none}
+.cz-sizes{display:flex;gap:8px;flex-wrap:wrap}
+.cz-size{width:46px;height:38px;padding:0;border:1px solid #cfd0da;border-radius:10px;background:#fff;color:var(--ink);font:700 .88rem 'Montserrat',sans-serif;cursor:pointer;transition:.2s}
+.cz-size:hover{border-color:var(--m)}
+.cz-size[aria-pressed=true]{border-color:var(--m);box-shadow:0 0 0 2px var(--m);color:var(--m)}
 .cz-upload{width:100%;cursor:pointer}
 .cz-range{width:100%;accent-color:var(--m);margin:0 0 12px}
 .cz-row{display:flex;gap:10px;flex-wrap:wrap}

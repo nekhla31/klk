@@ -16,7 +16,7 @@
     es: {
       types: { tshirt: 'Camiseta', hoodie: 'Sudadera', mug: 'Taza', card: 'Tarjeta de visita', tote: 'Bolsa tote', cushion: 'Cojín' },
       colors: { white: 'Blanco', black: 'Negro', grey: 'Gris', navy: 'Azul marino', red: 'Rojo', natural: 'Natural' },
-      product: 'Producto', color: 'Color', size: 'Tamaño del diseño',
+      product: 'Producto', color: 'Color', fit: 'Talla', fitNone: 'por confirmar', size: 'Tamaño del diseño',
       upload: 'Subir mi diseño', change: 'Cambiar imagen',
       drop: 'Pulsa aquí o arrastra tu imagen', formats: 'PNG, JPG o WEBP · Ideal: PNG con fondo transparente',
       center: '⟲ Centrar', remove: '✕ Quitar', hint: 'Arrastra el diseño para moverlo',
@@ -40,7 +40,8 @@
       lowRes: '⚠️ Tu imagen es pequeña ({w}×{h} px). Para una impresión nítida, envíanos el archivo en mayor calidad.',
       badFile: 'No hemos podido abrir este archivo. Prueba con una imagen PNG o JPG.',
       saveFail: 'Tu navegador no permite guardar la vista previa. Haz una captura de pantalla y envíanosla.',
-      msg: 'Hola VAN PRINT 👋 He diseñado mi producto en vuestra web:\n• Producto: {p}\n• Color: {c}\n• Mi archivo: {f}{bg}\n{end}',
+      msg: 'Hola VAN PRINT 👋 He diseñado mi producto en vuestra web:\n• Producto: {p}\n• Color: {c}{s}\n• Mi archivo: {f}{bg}\n{end}',
+      msgFit: '\n• Talla: {s}',
       msgBg: '\n• Fondo: quitar el fondo (sin fondo)',
       rotation: 'Rotación', rotate90: '↻ 90°',
       bg: 'Fondo de la imagen', bgOn: '✨ Quitar el fondo', bgTol: 'Intensidad',
@@ -54,7 +55,7 @@
     fr: {
       types: { tshirt: 'T-shirt', hoodie: 'Sweat', mug: 'Mug', card: 'Carte de visite', tote: 'Tote bag', cushion: 'Coussin' },
       colors: { white: 'Blanc', black: 'Noir', grey: 'Gris', navy: 'Bleu marine', red: 'Rouge', natural: 'Naturel' },
-      product: 'Produit', color: 'Couleur', size: 'Taille du design',
+      product: 'Produit', color: 'Couleur', fit: 'Taille', fitNone: 'à préciser', size: 'Taille du design',
       upload: 'Importer mon design', change: 'Changer d’image',
       drop: 'Cliquez ici ou glissez votre image', formats: 'PNG, JPG ou WEBP · Idéal : PNG à fond transparent',
       center: '⟲ Centrer', remove: '✕ Retirer', hint: 'Faites glisser le design pour le déplacer',
@@ -78,7 +79,8 @@
       lowRes: '⚠️ Votre image est petite ({w}×{h} px). Pour une impression nette, envoyez-nous le fichier en meilleure qualité.',
       badFile: 'Impossible d’ouvrir ce fichier. Essayez avec une image PNG ou JPG.',
       saveFail: 'Votre navigateur ne permet pas d’enregistrer l’aperçu. Faites une capture d’écran et envoyez-la-nous.',
-      msg: 'Bonjour VAN PRINT 👋 J’ai créé mon produit sur votre site :\n• Produit : {p}\n• Couleur : {c}\n• Mon fichier : {f}{bg}\n{end}',
+      msg: 'Bonjour VAN PRINT 👋 J’ai créé mon produit sur votre site :\n• Produit : {p}\n• Couleur : {c}{s}\n• Mon fichier : {f}{bg}\n{end}',
+      msgFit: '\n• Taille : {s}',
       msgBg: '\n• Fond : à supprimer (sans fond)',
       rotation: 'Rotation', rotate90: '↻ 90°',
       bg: 'Fond de l’image', bgOn: '✨ Supprimer le fond', bgTol: 'Intensité',
@@ -107,15 +109,18 @@
   var COLORS = { white: '#f4f4f6', black: '#1d1d22', grey: '#9b9ca4', navy: '#1f2b4d', red: '#c4262e', natural: '#eee3c8' };
   var DARK = { black: true, navy: true, red: true };
 
+  // Tallas que se ofrecen en camisetas y sudaderas (cambia esta lista si hace falta)
+  var SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
   // Formas dibujadas en un lienzo de 240×240. area = zona de impresión [x, y, ancho, alto]
   var SHAPES = {
     tshirt: {
-      colors: ['white', 'black', 'grey', 'navy', 'red'], bx: [12, 228], shade: 'cloth',
+      sizes: true, colors: ['white', 'black', 'grey', 'navy', 'red'], bx: [12, 228], shade: 'cloth',
       body: 'M80 28 40 48 12 92l34 18 12-17v123h124V93l12 17 34-18-28-44-40-20c-8 15-24 23-40 23s-32-8-40-23Z',
       lines: ['M80 28c8 15 24 23 40 23s32-8 40-23'], area: [84, 68, 72, 100]
     },
     hoodie: {
-      colors: ['black', 'grey', 'white', 'navy', 'red'], bx: [16, 224], shade: 'cloth',
+      sizes: true, colors: ['black', 'grey', 'white', 'navy', 'red'], bx: [16, 224], shade: 'cloth',
       body: 'M86 40c6-16 62-16 68 0l40 18 30 98-30 10-14-52v116H60V114l-14 52-30-10 30-98Z',
       over: [{ d: 'M86 40c0 26 16 40 34 40s34-14 34-40c-6-16-62-16-68 0Z', a: 0.16 }],
       lines: ['M110 80v26', 'M130 80v26', 'M86 184h68v32H86Z'], area: [84, 94, 72, 82]
@@ -159,7 +164,11 @@
           (types.length > 1 ? '<div><span class="cz-label">' + t.product + '</span><div class="cz-tabs">' +
             types.map(function (ty) { return '<button type="button" class="cz-tab" data-type="' + ty + '">' + t.types[ty] + '</button>'; }).join('') +
           '</div></div>' : '') +
+          '<div class="cz-opts">' +
           '<div class="cz-colors-wrap"><span class="cz-label">' + t.color + '</span><div class="cz-swatches"></div></div>' +
+          '<div class="cz-sizes-wrap"><span class="cz-label">' + t.fit + '</span><div class="cz-sizes">' +
+            SIZES.map(function (s) { return '<button type="button" class="cz-size" data-size="' + s + '" aria-pressed="false">' + s + '</button>'; }).join('') +
+          '</div></div></div>' +
           '<div><label class="btn btn-dark cz-upload"><input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,image/*" hidden><span class="cz-upload-txt">⬆️ ' + t.upload + '</span></label>' +
           '<p class="cz-small" style="margin-top:8px">' + t.formats + '</p></div>' +
           '<div class="cz-edit" hidden><span class="cz-label">' + t.size + '</span>' +
@@ -190,7 +199,7 @@
 
     var q = function (s) { return root.querySelector(s); };
     var st = {
-      type: types[0], color: SHAPES[types[0]].colors[0], img: null, orig: null, file: null, url: null,
+      type: types[0], color: SHAPES[types[0]].colors[0], size: '', img: null, orig: null, file: null, url: null,
       rot: 0, bgOn: false, bgAll: false, tol: 40, bgTm: 0,
       x: 120, y: 120, w: 0, h: 0, baseW: 0, ratio: 1, pct: 100, dragging: false, mock: null, tm: 0, raf: 0,
       canvas: q('canvas'), stage: q('.cz-stage'), input: q('input[type=file]'), range: q('.cz-range'),
@@ -206,6 +215,8 @@
       var cols = SHAPES[st.type].colors;
       if (cols.indexOf(st.color) < 0) st.color = cols[0];
       q('.cz-colors-wrap').hidden = cols.length < 2;
+      q('.cz-sizes-wrap').hidden = !SHAPES[st.type].sizes;
+      q('.cz-opts').hidden = cols.length < 2 && !SHAPES[st.type].sizes;
       st.swatches.innerHTML = cols.map(function (c) {
         return '<button type="button" class="cz-sw" data-color="' + c + '" style="background:' + COLORS[c] + '" aria-label="' + t.colors[c] + '" title="' + t.colors[c] + '" aria-pressed="' + (c === st.color) + '"></button>';
       }).join('');
@@ -214,9 +225,14 @@
       root.querySelectorAll('.cz-tab').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-type') === st.type); });
     }
     root.addEventListener('click', function (e) {
-      var tab = e.target.closest('.cz-tab'), sw = e.target.closest('.cz-sw');
+      var tab = e.target.closest('.cz-tab'), sw = e.target.closest('.cz-sw'), sz = e.target.closest('.cz-size');
       if (tab) { st.type = tab.getAttribute('data-type'); markTabs(); drawSwatches(); if (st.img) fit(true); update(); }
       if (sw) { st.color = sw.getAttribute('data-color'); drawSwatches(); update(); }
+      if (sz) { // la talla no cambia la imagen: solo se actualiza el mensaje
+        st.size = sz.getAttribute('data-size');
+        root.querySelectorAll('.cz-size').forEach(function (b) { b.setAttribute('aria-pressed', b === sz); });
+        updateLink();
+      }
     });
 
     // ---------- Imagen ----------
@@ -481,6 +497,7 @@
       var a = SHAPES[st.type];
       return fmt(t.msg, {
         p: t.types[st.type], c: a.colors.length > 1 ? t.colors[st.color] : '-', f: st.file ? st.file.name : '-',
+        s: a.sizes ? fmt(t.msgFit, { s: st.size || t.fitNone }) : '',
         bg: st.bgOn ? t.msgBg : '',
         end: st.links ? fmt(t.msgLinks, st.links) : t.msgAttach
       }) + '\n' + location.href.split('#')[0];
