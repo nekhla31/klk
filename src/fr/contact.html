@@ -1,0 +1,54 @@
+<!--
+title: Contact et commandes sur WhatsApp | VAN PRINT Valencia
+description: Commandez chez VAN PRINT sur WhatsApp ou Instagram. Imprimerie et personnalisation à Valencia (Espagne) : t-shirts, mugs, cartes de visite et plus. Devis rapide, en français.
+alt: contacto.html
+nav: contacto
+-->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / Contact</nav>
+    <h1>Contact et commandes</h1>
+    <p class="lead">Remplissez le formulaire : WhatsApp s’ouvrira avec votre message déjà rédigé. Ou écrivez-nous directement sur WhatsApp ou Instagram.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <h2>Demandez votre devis</h2>
+      <form class="form" data-wa-form="Bonjour VAN PRINT 👋 Je souhaite un devis :">
+        <div class="row">
+          <label>Nom<input name="nom" data-label="Nom" autocomplete="name" required></label>
+          <label>Produit
+            <select name="produit" data-label="Produit">
+              <option>T-shirts personnalisés</option>
+              <option>Sweats / polos / vêtements de travail</option>
+              <option>Mugs personnalisés</option>
+              <option>Cartes de visite / flyers</option>
+              <option>Impression DTF</option>
+              <option>Cadeaux personnalisés</option>
+              <option>Autre produit</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Quantité approximative<input name="quantite" data-label="Quantité" inputmode="numeric" placeholder="Ex. : 20"></label>
+          <label>Pour quand ?<input name="date" data-label="Date" placeholder="Ex. : semaine prochaine"></label>
+        </div>
+        <label>Décrivez votre idée<textarea name="message" data-label="Détails" rows="4" placeholder="Couleurs, tailles, design, emplacement de l’impression…"></textarea></label>
+        <button class="btn btn-wa" type="submit">{{ICON_WA}} Envoyer sur WhatsApp</button>
+        <small style="color:var(--muted)">Vous pourrez ensuite joindre votre logo ou design directement dans la conversation WhatsApp.</small>
+      </form>
+    </div>
+    <div class="reveal">
+      <h2>Autres moyens de contact</h2>
+      <ul class="contact-list">
+        <li><span class="ico">💬</span><span><strong>WhatsApp</strong><br><a href="{{WA}}" data-wa="Bonjour VAN PRINT 👋">+212 656 905 906</a></span></li>
+        <li><span class="ico">📸</span><span><strong>Instagram</strong><br><a href="{{IG}}" target="_blank" rel="noopener">@van.print1</a> — écrivez-nous en message privé</span></li>
+        <li><span class="ico">📍</span><span><strong>Adresse</strong><br>Valencia, Espagne</span></li>
+        <li><span class="ico">🌍</span><span><strong>Langues</strong><br>Français et espagnol</span></li>
+      </ul>
+      <div class="callout"><p><strong>Pour un devis plus rapide</strong>, indiquez : produit, quantité, tailles ou dimensions, couleurs, et joignez votre design.</p></div>
+    </div>
+  </div>
+</section>

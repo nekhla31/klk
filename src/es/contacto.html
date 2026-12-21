@@ -1,0 +1,54 @@
+<!--
+title: Contacto y pedidos por WhatsApp | VAN PRINT Valencia
+description: Haz tu pedido a VAN PRINT por WhatsApp o Instagram. Imprenta y personalización en Valencia: camisetas, tazas, tarjetas de visita y más. Presupuesto rápido y sin compromiso.
+alt: contact.html
+nav: contacto
+-->
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a> / Contacto</nav>
+    <h1>Contacto y pedidos</h1>
+    <p class="lead">Rellena el formulario y se abrirá WhatsApp con tu mensaje ya escrito. O escríbenos directamente por WhatsApp o Instagram.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <h2>Pide tu presupuesto</h2>
+      <form class="form" data-wa-form="Hola VAN PRINT 👋 Quiero pedir un presupuesto:">
+        <div class="row">
+          <label>Nombre<input name="nombre" data-label="Nombre" autocomplete="name" required></label>
+          <label>Producto
+            <select name="producto" data-label="Producto">
+              <option>Camisetas personalizadas</option>
+              <option>Sudaderas / polos / ropa laboral</option>
+              <option>Tazas personalizadas</option>
+              <option>Tarjetas de visita / flyers</option>
+              <option>Impresión DTF</option>
+              <option>Regalos personalizados</option>
+              <option>Otro producto</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Cantidad aproximada<input name="cantidad" data-label="Cantidad" inputmode="numeric" placeholder="Ej.: 20"></label>
+          <label>¿Para cuándo lo necesitas?<input name="fecha" data-label="Fecha" placeholder="Ej.: próxima semana"></label>
+        </div>
+        <label>Cuéntanos tu idea<textarea name="mensaje" data-label="Detalles" rows="4" placeholder="Colores, tallas, diseño, dónde va la impresión…"></textarea></label>
+        <button class="btn btn-wa" type="submit">{{ICON_WA}} Enviar por WhatsApp</button>
+        <small style="color:var(--muted)">Después podrás adjuntar tu logo o diseño directamente en el chat de WhatsApp.</small>
+      </form>
+    </div>
+    <div class="reveal">
+      <h2>Otras formas de contactar</h2>
+      <ul class="contact-list">
+        <li><span class="ico">💬</span><span><strong>WhatsApp</strong><br><a href="{{WA}}" data-wa="Hola VAN PRINT 👋">+212 656 905 906</a></span></li>
+        <li><span class="ico">📸</span><span><strong>Instagram</strong><br><a href="{{IG}}" target="_blank" rel="noopener">@van.print1</a> — escríbenos por mensaje directo</span></li>
+        <li><span class="ico">📍</span><span><strong>Ubicación</strong><br>Valencia, España</span></li>
+        <li><span class="ico">🌍</span><span><strong>Idiomas</strong><br>Español y francés</span></li>
+      </ul>
+      <div class="callout"><p><strong>Para un presupuesto más rápido</strong>, indícanos: producto, cantidad, tallas o medidas, colores y adjunta tu diseño.</p></div>
+    </div>
+  </div>
+</section>
